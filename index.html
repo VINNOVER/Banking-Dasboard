@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaFinance | Banking for the Digital Age</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/000000/bank-building.png">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nexa: {
+                            blue: '#2563eb',
+                            purple: '#7c3aed',
+                            green: '#10b981',
+                            dark: '#0f172a'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.3s ease-out'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(10px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Notification Toast -->
+    <div id="toast" class="hidden fixed top-4 right-4 bg-gray-900 text-white px-6 py-3 rounded-lg shadow-lg z-50 max-w-md animate-slide-up">
+        <div class="flex items-center space-x-3">
+            <i id="toast-icon" class="fas fa-info-circle"></i>
+            <span id="toast-message">Notification message</span>
+            <button onclick="hideToast()" class="ml-4 text-gray-400 hover:text-white">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Demo Modal -->
+    <div id="demoModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-40 p-4 animate-fade-in">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Platform Demo</h3>
+                <button onclick="closeDemoModal()" class="text-gray-500 hover:text-gray-700 text-xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="aspect-video bg-gradient-to-br from-nexa-blue to-nexa-purple rounded-xl flex items-center justify-center mb-6">
+                <div class="text-center text-white">
+                    <i class="fas fa-play-circle text-6xl mb-4"></i>
+                    <p class="text-2xl font-bold">NexaFinance Platform Tour</p>
+                    <p class="mt-2 opacity-90">2:30 min • Updated this week</p>
+                </div>
+            </div>
+            <div class="text-gray-600">
+                <p class="mb-4">See how NexaFinance simplifies your financial management:</p>
+                <ul class="space-y-2">
+                    <li class="flex items-center"><i class="fas fa-bolt text-green-500 mr-3"></i> Instant money transfers worldwide</li>
+                    <li class="flex items-center"><i class="fas fa-chart-pie text-blue-500 mr-3"></i> Smart budgeting and analytics</li>
+                    <li class="flex items-center"><i class="fas fa-shield-alt text-purple-500 mr-3"></i> Advanced security features</li>
+                    <li class="flex items-center"><i class="fas fa-chart-line text-yellow-500 mr-3"></i> Investment tools and insights</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="min-h-screen max-w-7xl mx-auto p-4 md:p-8">
+        <!-- Header -->
+        <header class="mb-12">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-6">
+                <div class="flex-1">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="bg-nexa-blue text-white font-bold text-xl p-2 rounded-lg">
+                            NF
+                        </div>
+                        <span class="text-xl font-bold text-gray-900">NexaFinance</span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-3">Banking for the Digital Age</h1>
+                    <p class="text-lg text-gray-600">
+                        Secure, seamless financial solutions for businesses and individuals.
+                        <span class="font-semibold text-nexa-blue ml-2">
+                            Join 50,000+ users who trust NexaFinance with their money.
+                        </span>
+                    </p>
+                </div>
+                <div class="flex items-center space-x-2 bg-green-50 text-green-800 px-4 py-2 rounded-full border border-green-200">
+                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse-slow"></div>
+                    <span class="font-medium">Live • 50K+ Users</span>
+                </div>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap gap-4 mb-8">
+                <button id="startTrialBtn" class="px-8 py-4 rounded-xl font-bold text-lg transition-all hover:scale-105 active:scale-95 bg-gradient-to-r from-nexa-blue to-nexa-purple text-white hover:shadow-lg">
+                    <i class="fas fa-rocket mr-2"></i> Start Free Trial
+                </button>
+                
+                <button id="watchDemoBtn" class="flex items-center space-x-3 px-8 py-4 bg-white text-gray-800 rounded-xl font-bold text-lg border-2 border-gray-200 hover:border-blue-400 hover:shadow-lg transition-all">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Watch Demo</span>
+                </button>
+                
+                <button id="contactBtn" class="px-8 py-4 bg-white text-nexa-blue rounded-xl font-bold text-lg border-2 border-nexa-blue hover:bg-blue-50 transition-all">
+                    <i class="fas fa-envelope mr-2"></i> Contact Sales
+                </button>
+            </div>
+
+            <!-- Security Features -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="security-feature p-6 rounded-xl border-2 border-green-200 bg-green-50 transition-all hover:shadow-md cursor-pointer" data-id="1">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="p-3 rounded-lg bg-green-100 text-green-600">
+                                <i class="fas fa-shield-alt text-xl"></i>
+                            </div>
+                            <span class="font-semibold">Bank-Level Security</span>
+                        </div>
+                        <div class="security-toggle w-12 h-6 rounded-full relative bg-green-500">
+                            <div class="toggle-dot absolute top-1 w-4 h-4 rounded-full bg-white right-1"></div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600">Active and protecting your account</p>
+                </div>
+
+                <div class="security-feature p-6 rounded-xl border-2 border-blue-200 bg-blue-50 transition-all hover:shadow-md cursor-pointer" data-id="2">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="p-3 rounded-lg bg-blue-100 text-blue-600">
+                                <i class="fas fa-bolt text-xl"></i>
+                            </div>
+                            <span class="font-semibold">Instant Transfers</span>
+                        </div>
+                        <div class="security-toggle w-12 h-6 rounded-full relative bg-blue-500">
+                            <div class="toggle-dot absolute top-1 w-4 h-4 rounded-full bg-white right-1"></div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600">Send money worldwide in seconds</p>
+                </div>
+
+                <div class="security-feature p-6 rounded-xl border-2 border-purple-200 bg-purple-50 transition-all hover:shadow-md cursor-pointer" data-id="3">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="p-3 rounded-lg bg-purple-100 text-purple-600">
+                                <i class="fas fa-globe text-xl"></i>
+                            </div>
+                            <span class="font-semibold">Global Coverage</span>
+                        </div>
+                        <div class="security-toggle w-12 h-6 rounded-full relative bg-purple-500">
+                            <div class="toggle-dot absolute top-1 w-4 h-4 rounded-full bg-white right-1"></div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600">Available in 150+ countries</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <main class="bg-white rounded-2xl shadow-xl p-6 mb-12">
+            <!-- Dashboard Header -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                <h2 class="text-2xl font-bold text-gray-900">NexaFinance Dashboard</h2>
+                <div class="flex space-x-2">
+                    <button class="dashboard-tab px-4 py-2 rounded-lg font-medium bg-nexa-blue text-white" data-tab="overview">
+                        Overview
+                    </button>
+                    <button class="dashboard-tab px-4 py-2 rounded-lg font-medium text-gray-600 hover:bg-gray-100" data-tab="transactions">
+                        Transactions
+                    </button>
+                    <button class="dashboard-tab px-4 py-2 rounded-lg font-medium text-gray-600 hover:bg-gray-100" data-tab="analytics">
+                        Analytics
+                    </button>
+                </div>
+            </div>
+
+            <!-- Balance Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- Total Balance Card -->
+                <div class="balance-card bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl border border-blue-200">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <p class="text-gray-600 text-sm">Total Balance</p>
+                            <p id="totalBalance" class="text-3xl font-bold mt-2">$45,287.50</p>
+                        </div>
+                        <div class="flex items-center bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-arrow-up mr-1"></i>
+                            <span class="font-medium">+2.4%</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">this month</p>
+                    <div class="flex space-x-2">
+                        <button id="addMoneyBtn" class="flex-1 bg-nexa-blue text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>Add Money
+                        </button>
+                        <button id="sendMoneyBtn" class="flex-1 bg-white text-nexa-blue py-2 rounded-lg border border-nexa-blue hover:bg-blue-50 transition-colors">
+                            <i class="fas fa-paper-plane mr-2"></i>Send
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Monthly Spending Card -->
+                <div class="balance-card bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl border border-purple-200">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <p class="text-gray-600 text-sm">Monthly Spending</p>
+                            <p id="monthlySpending" class="text-3xl font-bold mt-2">$3,240.00</p>
+                        </div>
+                        <div class="flex items-center bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-arrow-down mr-1"></i>
+                            <span class="font-medium">-5%</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">vs last month</p>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div id="spendingProgress" class="bg-purple-600 h-2 rounded-full transition-all duration-500" style="width: 32.4%"></div>
+                    </div>
+                </div>
+
+                <!-- Savings Rate Card -->
+                <div class="balance-card bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl border border-green-200">
+                    <div class="mb-4">
+                        <p class="text-gray-600 text-sm">Savings Rate</p>
+                        <p id="savingsRate" class="text-3xl font-bold mt-2">24.5%</p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm">
+                            <span>Income: <span id="totalIncome">$8,450.00</span></span>
+                            <span class="text-green-600 font-medium">
+                                <i class="fas fa-arrow-up mr-1"></i>Good
+                            </span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span>Expenses: <span id="totalExpenses">$3,240.00</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions Section -->
+            <div class="tab-content" id="overviewTab">
+                <div class="border rounded-xl overflow-hidden">
+                    <div class="bg-gray-50 px-6 py-4 border-b">
+                        <h3 class="font-bold text-gray-900">Recent Transactions</h3>
+                    </div>
+                    <div class="divide-y" id="transactionsList">
+                        <!-- Transactions will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap gap-4 mt-6">
+                    <button id="addTransactionBtn" class="px-6 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+                        <i class="fas fa-plus mr-2"></i>Add Sample Transaction
+                    </button>
+                    <button id="exportBtn" class="px-6 py-3 bg-nexa-blue text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-download mr-2"></i>Export Statement
+                    </button>
+                    <button id="insightsBtn" class="px-6 py-3 bg-white text-nexa-blue rounded-lg border border-nexa-blue hover:bg-blue-50 transition-colors">
+                        <i class="fas fa-chart-line mr-2"></i>View Insights
+                    </button>
+                </div>
+            </div>
+
+            <!-- Analytics Tab (Hidden by default) -->
+            <div class="tab-content hidden" id="analyticsTab">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-6 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl border border-blue-200">
+                        <h4 class="font-bold text-gray-900 mb-4">Spending by Category</h4>
+                        <div class="space-y-4" id="spendingChart">
+                            <!-- Chart will be generated by JS -->
+                        </div>
+                    </div>
+                    <div class="p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl border border-purple-200">
+                        <h4 class="font-bold text-gray-900 mb-4">Monthly Overview</h4>
+                        <div id="monthlyChart" class="h-64">
+                            <!-- Chart will be generated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Products Section -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8">Our Financial Products</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Product Card 1 -->
+                <div class="product-card bg-white rounded-xl shadow-lg p-6 border border-gray-200 hover:border-blue-300 transition-all hover:shadow-xl">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-3 rounded-lg bg-blue-100 text-blue-600">
+                            <i class="fas fa-credit-card text-2xl"></i>
+                        </div>
+                        <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full">Popular</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Nexa Credit Card</h3>
+                    <p class="text-gray-600 mb-4">Smart credit with real-time rewards and no hidden fees.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-gray-900">Up to 5% cashback</span>
+                        <button class="product-learn-more text-nexa-blue font-medium hover:text-blue-700">
+                            Learn More <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card bg-white rounded-xl shadow-lg p-6 border border-gray-200 hover:border-green-300 transition-all hover:shadow-xl">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-3 rounded-lg bg-green-100 text-green-600">
+                            <i class="fas fa-chart-line text-2xl"></i>
+                        </div>
+                        <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">New</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Investment Portfolio</h3>
+                    <p class="text-gray-600 mb-4">AI-powered investment strategies with automated rebalancing.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-gray-900">Avg. 8.2% returns</span>
+                        <button class="product-learn-more text-nexa-blue font-medium hover:text-blue-700">
+                            Learn More <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="product-card bg-white rounded-xl shadow-lg p-6 border border-gray-200 hover:border-purple-300 transition-all hover:shadow-xl">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-3 rounded-lg bg-purple-100 text-purple-600">
+                            <i class="fas fa-university text-2xl"></i>
+                        </div>
+                        <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-3 py-1 rounded-full">Secure</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Business Banking</h3>
+                    <p class="text-gray-600 mb-4">Complete business banking solutions with multi-user access.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-gray-900">No monthly fees</span>
+                        <button class="product-learn-more text-nexa-blue font-medium hover:text-blue-700">
+                            Learn More <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="pt-8 border-t border-gray-200">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="bg-nexa-blue text-white font-bold text-xl p-2 rounded-lg">
+                            NF
+                        </div>
+                        <span class="text-xl font-bold text-gray-900">NexaFinance</span>
+                    </div>
+                    <p class="text-gray-600">© 2024 NexaFinance Inc. All rights reserved.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-nexa-blue">Privacy Policy</a>
+                    <a href="#" class="text-gray-600 hover:text-nexa-blue">Terms of Service</a>
+                    <a href="#" class="text-gray-600 hover:text-nexa-blue">Contact</a>
+                    <a href="#" class="text-gray-600 hover:text-nexa-blue">Security</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
